@@ -1,0 +1,819 @@
+{
+  "_comment": "英雄資料。已實作：knight（騎士）、archer（弓箭手）、necromancer（死靈法師）、vanguard（盾衛）；其他英雄僅保留資料結構（implemented=false）。",
+  "defaultHero": "knight",
+  "heroes": {
+    "knight": {
+      "id": "knight",
+      "implemented": true,
+      "name": "艾德里克",
+      "nameEn": "Aldric",
+      "title": "王國騎士",
+      "weapon": "longsword",
+      "role": "balanced",
+      "color": "#2f5fb8",
+      "stats": {
+        "maxHp": 1000,
+        "maxMusou": 100,
+        "maxStamina": 100,
+        "defense": 10,
+        "knockbackResist": 0.2
+      },
+      "movement": {
+        "walkSpeed": 6.5,
+        "sprintSpeed": 10.5,
+        "acceleration": 40,
+        "deceleration": 32,
+        "turnSpeedDeg": 720,
+        "radius": 0.55
+      },
+      "stamina": {
+        "sprintCostPerSec": 18,
+        "regenPerSec": 22,
+        "regenDelay": 0.6,
+        "minToSprint": 10
+      },
+      "combo": [
+        {
+          "name": "一段・疾斬",
+          "damage": 12,
+          "range": 2.2,
+          "arcDeg": 120,
+          "startup": 0.08,
+          "active": 0.1,
+          "recovery": 0.24,
+          "lunge": 1.0,
+          "knockback": 1.5,
+          "launch": 0,
+          "hitStop": 0.04,
+          "hitStun": 0.3,
+          "effect": "quickSlash"
+        },
+        {
+          "name": "二段・返斬",
+          "damage": 15,
+          "range": 2.5,
+          "arcDeg": 140,
+          "startup": 0.09,
+          "active": 0.1,
+          "recovery": 0.26,
+          "lunge": 1.2,
+          "knockback": 3.5,
+          "launch": 0,
+          "hitStop": 0.05,
+          "hitStun": 0.32,
+          "effect": "lightKnockback"
+        },
+        {
+          "name": "三段・裂斬",
+          "damage": 20,
+          "range": 3.0,
+          "arcDeg": 160,
+          "startup": 0.12,
+          "active": 0.12,
+          "recovery": 0.3,
+          "lunge": 1.5,
+          "knockback": 6.5,
+          "launch": 0,
+          "hitStop": 0.06,
+          "hitStun": 0.4,
+          "effect": "mediumKnockback"
+        },
+        {
+          "name": "四段・崩山",
+          "damage": 30,
+          "range": 3.5,
+          "arcDeg": 220,
+          "startup": 0.2,
+          "active": 0.14,
+          "recovery": 0.48,
+          "lunge": 2.0,
+          "knockback": 9.0,
+          "launch": 10.5,
+          "hitStop": 0.09,
+          "hitStun": 0.6,
+          "effect": "launch"
+        }
+      ],
+      "chargeAttack": {
+        "name": "旋風斬",
+        "damage": 45,
+        "radius": 4,
+        "staminaCost": 30,
+        "cooldown": 3,
+        "startup": 0.22,
+        "active": 0.42,
+        "recovery": 0.32,
+        "knockback": 8.0,
+        "launch": 3.0,
+        "hitStop": 0.07,
+        "hitStun": 0.55,
+        "spins": 2
+      },
+      "musou": {
+        "_note": "王者震地斬。startup=高舉長劍蓄力（無敵）、active=劈地衝擊判定、recovery=收招（仍無敵）。slowMo/camera 為演出參數（真實時間）。",
+        "name": "王者震地斬",
+        "damage": 120,
+        "radius": 7,
+        "cost": 100,
+        "startup": 0.85,
+        "active": 0.15,
+        "recovery": 0.7,
+        "knockback": 11,
+        "launch": 12,
+        "hitStun": 0.8,
+        "hitStop": 0.12,
+        "invulnerable": true,
+        "slowMoScale": 0.3,
+        "slowMoDuration": 0.9,
+        "cameraZoom": 0.62,
+        "shake": 0.9,
+        "shakeDuration": 0.6
+      },
+      "model": {
+        "type": "procedural",
+        "glb": null
+      },
+      "_timingNote": "時間單位：秒。startup=前搖、active=有效判定、recovery=後搖；有效判定結束後即可接下一段（輸入可提前緩衝）。comboResetTime=後搖結束後仍可接段的連擊窗口。arcDeg=扇形判定角度。knockback=水平擊退速度(m/s)、launch=垂直擊飛速度(m/s)。",
+      "combat": {
+        "autoAimRange": 5.0,
+        "autoAimAssistDeg": 40,
+        "attackTurnSpeedDeg": 1440,
+        "inputBuffer": 0.3,
+        "comboResetTime": 0.35,
+        "finisherCooldown": 0.3,
+        "musouPerHit": 1,
+        "musouPerKill": 3,
+        "musouPerMission": 30
+      },
+      "defense": {
+        "_note": "受擊參數。superArmor 列出不會被打斷的動作（旋風斬、第四段有效判定中）。",
+        "hitStun": 0.32,
+        "invulnTime": 0.6,
+        "knockback": 4,
+        "superArmor": [
+          "charge",
+          "combo3"
+        ]
+      },
+      "select": {
+        "summary": "均衡的近戰騎士。長劍四段連擊、旋風斬清場，無雙震地斬一口氣擊飛周圍敵軍。",
+        "difficulty": "★☆☆",
+        "traits": [
+          "近戰",
+          "耐打",
+          "範圍清場"
+        ],
+        "musouKey": "王者震地斬",
+        "chargeKey": "旋風斬",
+        "crest": "☀",
+        "attackHelp": "四段連擊，可邊按方向鍵修正攻擊方向",
+        "chargeHelp": "消耗耐力，冷卻 3 秒，可取消連擊後搖",
+        "musouHelp": "能量滿時發動，全程無敵、7m 內大傷害並擊飛（受擊硬直中也能發動脫困）",
+        "chargeShort": "旋",
+        "rank": "騎士",
+        "weaponName": "劍"
+      },
+      "trail": true
+    },
+    "archer": {
+      "id": "archer",
+      "implemented": true,
+      "name": "席琳",
+      "nameEn": "Seline",
+      "title": "王國弓箭手",
+      "weapon": "longbow",
+      "role": "ranged",
+      "color": "#2f7a4a",
+      "trail": false,
+      "select": {
+        "summary": "機動的遠程射手。邊走邊射、拉開距離，穿雲箭貫穿整排敵兵，無雙流星箭雨覆蓋前方戰場。",
+        "difficulty": "★★☆",
+        "traits": [
+          "遠程",
+          "高機動",
+          "生命較低"
+        ],
+        "musouKey": "流星箭雨",
+        "chargeKey": "後躍穿雲箭",
+        "crest": "➶",
+        "attackHelp": "四段射擊：速射、連射、三連矢、破甲重矢；射擊時仍可慢速移動，自動瞄準 16m 內敵人",
+        "chargeHelp": "向後躍開並射出貫穿整排敵人的巨箭（消耗耐力，冷卻 3 秒，可取消連擊後搖）",
+        "musouHelp": "能量滿時發動，全程無敵，在前方降下三波流星箭雨（受擊硬直中也能發動脫困）",
+        "chargeShort": "穿",
+        "rank": "弓手",
+        "weaponName": "弓"
+      },
+      "stats": {
+        "maxHp": 800,
+        "maxMusou": 100,
+        "maxStamina": 110,
+        "defense": 6,
+        "knockbackResist": 0.1
+      },
+      "movement": {
+        "walkSpeed": 7.2,
+        "sprintSpeed": 11.2,
+        "acceleration": 44,
+        "deceleration": 34,
+        "turnSpeedDeg": 780,
+        "radius": 0.5
+      },
+      "stamina": {
+        "sprintCostPerSec": 16,
+        "regenPerSec": 24,
+        "regenDelay": 0.5,
+        "minToSprint": 10
+      },
+      "_projectileNote": "projectile：count 支數、spreadDeg 扇形總角度、speed 速度(m/s)、range 最遠距離、radius 判定半徑、pierce 可貫穿的敵人數（0=命中即消失）。moveScale=攻擊中可移動比例（邊走邊射）。lunge 為負值時向後躍。",
+      "combo": [
+        {
+          "name": "一段・速射",
+          "damage": 11,
+          "startup": 0.1,
+          "active": 0.04,
+          "recovery": 0.2,
+          "lunge": 0,
+          "moveScale": 0.35,
+          "knockback": 1.2,
+          "launch": 0,
+          "hitStop": 0.025,
+          "hitStun": 0.28,
+          "projectile": {
+            "count": 1,
+            "spreadDeg": 0,
+            "speed": 34,
+            "range": 20,
+            "radius": 0.35,
+            "pierce": 0
+          }
+        },
+        {
+          "name": "二段・連射",
+          "damage": 13,
+          "startup": 0.09,
+          "active": 0.04,
+          "recovery": 0.2,
+          "lunge": 0,
+          "moveScale": 0.35,
+          "knockback": 1.8,
+          "launch": 0,
+          "hitStop": 0.025,
+          "hitStun": 0.3,
+          "projectile": {
+            "count": 1,
+            "spreadDeg": 0,
+            "speed": 34,
+            "range": 20,
+            "radius": 0.35,
+            "pierce": 0
+          }
+        },
+        {
+          "name": "三段・三連矢",
+          "damage": 12,
+          "startup": 0.12,
+          "active": 0.05,
+          "recovery": 0.26,
+          "lunge": 0,
+          "moveScale": 0.3,
+          "knockback": 3.0,
+          "launch": 0,
+          "hitStop": 0.03,
+          "hitStun": 0.34,
+          "projectile": {
+            "count": 3,
+            "spreadDeg": 22,
+            "speed": 32,
+            "range": 18,
+            "radius": 0.4,
+            "pierce": 0
+          }
+        },
+        {
+          "name": "四段・破甲重矢",
+          "damage": 28,
+          "startup": 0.22,
+          "active": 0.06,
+          "recovery": 0.4,
+          "lunge": -2.2,
+          "moveScale": 0,
+          "knockback": 8.5,
+          "launch": 6.5,
+          "hitStop": 0.07,
+          "hitStun": 0.55,
+          "projectile": {
+            "count": 1,
+            "spreadDeg": 0,
+            "speed": 40,
+            "range": 24,
+            "radius": 0.65,
+            "pierce": 4,
+            "heavy": true
+          }
+        }
+      ],
+      "chargeAttack": {
+        "name": "後躍穿雲箭",
+        "damage": 48,
+        "staminaCost": 30,
+        "cooldown": 3,
+        "startup": 0.28,
+        "active": 0.06,
+        "recovery": 0.36,
+        "lunge": -4.5,
+        "moveScale": 0,
+        "knockback": 7,
+        "launch": 3,
+        "hitStop": 0.06,
+        "hitStun": 0.5,
+        "projectile": {
+          "count": 1,
+          "spreadDeg": 0,
+          "speed": 44,
+          "range": 28,
+          "radius": 0.95,
+          "pierce": 99,
+          "heavy": true
+        }
+      },
+      "musou": {
+        "_note": "流星箭雨：startup 仰天拉弓（無敵）→ active 期間前方圓形區域分 pulses 波落下箭雨（每波各自判定）。center 為區域中心離玩家的距離。",
+        "name": "流星箭雨",
+        "style": "arrowRain",
+        "damage": 42,
+        "radius": 6.5,
+        "center": 6.5,
+        "pulses": 3,
+        "cost": 100,
+        "startup": 0.75,
+        "active": 0.9,
+        "recovery": 0.45,
+        "knockback": 5,
+        "launch": 7,
+        "hitStun": 0.7,
+        "hitStop": 0.08,
+        "invulnerable": true,
+        "slowMoScale": 0.45,
+        "slowMoDuration": 0.8,
+        "cameraZoom": 0.75,
+        "shake": 0.6,
+        "shakeDuration": 0.9
+      },
+      "model": {
+        "type": "procedural",
+        "glb": null
+      },
+      "combat": {
+        "autoAimRange": 16,
+        "autoAimAssistDeg": 30,
+        "attackTurnSpeedDeg": 2200,
+        "inputBuffer": 0.3,
+        "comboResetTime": 0.4,
+        "finisherCooldown": 0.25,
+        "musouPerHit": 1,
+        "musouPerKill": 3,
+        "musouPerMission": 30
+      },
+      "defense": {
+        "hitStun": 0.34,
+        "invulnTime": 0.6,
+        "knockback": 4.5,
+        "superArmor": [
+          "charge"
+        ]
+      }
+    },
+    "necromancer": {
+      "id": "necromancer",
+      "implemented": true,
+      "name": "莫維斯",
+      "nameEn": "Morvis",
+      "title": "灰塔死靈法師",
+      "weapon": "skullStaff",
+      "role": "summoner",
+      "color": "#6b3fa0",
+      "trail": false,
+      "select": {
+        "summary": "操縱毒素與亡者的法師。毒霧持續侵蝕敵軍、召喚骷髏步兵替你擋刀，無雙喚來成群幽靈席捲戰場。",
+        "difficulty": "★★★",
+        "traits": [
+          "中距離",
+          "持續傷害",
+          "召喚"
+        ],
+        "crest": "☠",
+        "rank": "法師",
+        "weaponName": "法杖",
+        "chargeShort": "召",
+        "attackHelp": "四段毒霧噴灑：扇形範圍造成傷害並使敵人中毒（綠色＝中毒，持續扣血）；施法時可慢速移動",
+        "chargeHelp": "召喚 3 隻骷髏步兵跟隨你作戰（存在 25 秒，最多同時 6 隻），召喚時震開周圍敵人；消耗耐力，冷卻 6 秒",
+        "musouHelp": "能量滿時發動，全程無敵，召喚大量幽靈在周圍 11m 盤旋四波，造成大範圍傷害（受擊硬直中也能發動脫困）"
+      },
+      "stats": {
+        "maxHp": 850,
+        "maxMusou": 100,
+        "maxStamina": 100,
+        "defense": 5,
+        "knockbackResist": 0.1
+      },
+      "movement": {
+        "walkSpeed": 6.6,
+        "sprintSpeed": 10.4,
+        "acceleration": 40,
+        "deceleration": 32,
+        "turnSpeedDeg": 720,
+        "radius": 0.5
+      },
+      "stamina": {
+        "sprintCostPerSec": 18,
+        "regenPerSec": 22,
+        "regenDelay": 0.6,
+        "minToSprint": 10
+      },
+      "_poisonNote": "spray=毒霧噴灑（扇形判定 + 畫面毒霧）。poison：dps 每秒毒傷、duration 秒；重複中毒刷新時間並取較高 dps。毒傷不造成硬直，擊殺算玩家的。",
+      "combo": [
+        {
+          "name": "一段・毒霧吐息",
+          "damage": 7,
+          "range": 4.8,
+          "arcDeg": 70,
+          "startup": 0.12,
+          "active": 0.12,
+          "recovery": 0.2,
+          "lunge": 0,
+          "moveScale": 0.3,
+          "knockback": 0.8,
+          "launch": 0,
+          "hitStop": 0.02,
+          "hitStun": 0.3,
+          "spray": true,
+          "poison": {
+            "dps": 6,
+            "duration": 3
+          }
+        },
+        {
+          "name": "二段・毒霧吐息",
+          "damage": 8,
+          "range": 5.0,
+          "arcDeg": 80,
+          "startup": 0.11,
+          "active": 0.12,
+          "recovery": 0.2,
+          "lunge": 0,
+          "moveScale": 0.3,
+          "knockback": 1.0,
+          "launch": 0,
+          "hitStop": 0.02,
+          "hitStun": 0.3,
+          "spray": true,
+          "poison": {
+            "dps": 6,
+            "duration": 3
+          }
+        },
+        {
+          "name": "三段・腐蝕毒浪",
+          "damage": 10,
+          "range": 5.6,
+          "arcDeg": 105,
+          "startup": 0.14,
+          "active": 0.14,
+          "recovery": 0.26,
+          "lunge": 0,
+          "moveScale": 0.25,
+          "knockback": 2.0,
+          "launch": 0,
+          "hitStop": 0.02,
+          "hitStun": 0.3,
+          "spray": true,
+          "poison": {
+            "dps": 8,
+            "duration": 3.5
+          }
+        },
+        {
+          "name": "四段・瘟疫爆發",
+          "damage": 20,
+          "range": 6.2,
+          "arcDeg": 150,
+          "startup": 0.24,
+          "active": 0.16,
+          "recovery": 0.4,
+          "lunge": 0,
+          "moveScale": 0,
+          "knockback": 6.0,
+          "launch": 4,
+          "hitStop": 0.06,
+          "hitStun": 0.55,
+          "spray": true,
+          "poison": {
+            "dps": 11,
+            "duration": 4
+          }
+        }
+      ],
+      "chargeAttack": {
+        "name": "亡者召喚",
+        "damage": 16,
+        "radius": 3.2,
+        "staminaCost": 35,
+        "cooldown": 6,
+        "startup": 0.42,
+        "active": 0.1,
+        "recovery": 0.35,
+        "lunge": 0,
+        "moveScale": 0,
+        "knockback": 5,
+        "launch": 3,
+        "hitStop": 0.05,
+        "hitStun": 0.45,
+        "summon": {
+          "type": "skeletonWarrior",
+          "count": 3,
+          "life": 25,
+          "max": 6
+        }
+      },
+      "musou": {
+        "_note": "萬魂夜行：startup 舉杖召魂（無敵）→ active 期間大量幽靈繞行，半徑內分 pulses 波判定。",
+        "name": "萬魂夜行",
+        "style": "ghosts",
+        "damage": 36,
+        "radius": 11,
+        "pulses": 4,
+        "cost": 100,
+        "startup": 0.7,
+        "active": 1.6,
+        "recovery": 0.5,
+        "knockback": 4,
+        "launch": 5,
+        "hitStun": 0.7,
+        "hitStop": 0.08,
+        "invulnerable": true,
+        "slowMoScale": 0.5,
+        "slowMoDuration": 0.8,
+        "cameraZoom": 1.15,
+        "shake": 0.5,
+        "shakeDuration": 1.2
+      },
+      "model": {
+        "type": "procedural",
+        "glb": null
+      },
+      "combat": {
+        "autoAimRange": 8,
+        "autoAimAssistDeg": 40,
+        "attackTurnSpeedDeg": 1800,
+        "inputBuffer": 0.3,
+        "comboResetTime": 0.4,
+        "finisherCooldown": 0.25,
+        "musouPerHit": 1,
+        "musouPerKill": 3,
+        "musouPerMission": 30,
+        "summonKillMusou": 1.5
+      },
+      "defense": {
+        "hitStun": 0.34,
+        "invulnTime": 0.6,
+        "knockback": 4.5,
+        "superArmor": [
+          "charge"
+        ]
+      }
+    },
+    "vanguard": {
+      "id": "vanguard",
+      "implemented": true,
+      "name": "雷蒙德",
+      "nameEn": "Raymond",
+      "title": "王國盾衛",
+      "weapon": "warShield",
+      "role": "tank",
+      "color": "#1f7a78",
+      "trail": true,
+      "select": {
+        "summary": "以一面青銅戰盾攻守兼備的前鋒。盾擊連打、擲出戰盾在敵群間連續彈射，無雙躍起以盾震地，掀起大範圍衝擊波。",
+        "difficulty": "★★☆",
+        "traits": [
+          "近戰",
+          "耐打",
+          "彈射"
+        ],
+        "crest": "◈",
+        "rank": "盾衛",
+        "weaponName": "盾牌",
+        "chargeShort": "擲",
+        "attackHelp": "四段盾牌重擊：盾擊、反手盾擊、上挑盾擊、猛衝盾撞（擊飛）",
+        "chargeHelp": "擲出戰盾，在附近敵人之間連續彈射最多 6 次後飛回手上；戰盾飛出期間無法普通攻擊（消耗耐力，冷卻 4 秒）",
+        "musouHelp": "能量滿時發動，全程無敵：高高躍起，以盾擊地產生三波大範圍衝擊波（半徑 9m；受擊硬直中也能發動脫困）"
+      },
+      "stats": {
+        "maxHp": 1150,
+        "maxMusou": 100,
+        "maxStamina": 100,
+        "defense": 12,
+        "knockbackResist": 0.3
+      },
+      "movement": {
+        "walkSpeed": 6.2,
+        "sprintSpeed": 9.8,
+        "acceleration": 38,
+        "deceleration": 32,
+        "turnSpeedDeg": 700,
+        "radius": 0.55
+      },
+      "stamina": {
+        "sprintCostPerSec": 18,
+        "regenPerSec": 22,
+        "regenDelay": 0.6,
+        "minToSprint": 10
+      },
+      "combo": [
+        {
+          "name": "一段・盾擊",
+          "damage": 13,
+          "range": 2.3,
+          "arcDeg": 90,
+          "startup": 0.1,
+          "active": 0.1,
+          "recovery": 0.26,
+          "lunge": 1.2,
+          "knockback": 2.5,
+          "launch": 0,
+          "hitStop": 0.05,
+          "hitStun": 0.32,
+          "effect": "shieldBash"
+        },
+        {
+          "name": "二段・反手盾擊",
+          "damage": 14,
+          "range": 2.4,
+          "arcDeg": 130,
+          "startup": 0.1,
+          "active": 0.1,
+          "recovery": 0.26,
+          "lunge": 0.8,
+          "knockback": 3.0,
+          "launch": 0,
+          "hitStop": 0.05,
+          "hitStun": 0.32,
+          "effect": "shieldBash"
+        },
+        {
+          "name": "三段・上挑盾擊",
+          "damage": 16,
+          "range": 2.4,
+          "arcDeg": 100,
+          "startup": 0.14,
+          "active": 0.1,
+          "recovery": 0.3,
+          "lunge": 0.8,
+          "knockback": 2.0,
+          "launch": 7.5,
+          "hitStop": 0.05,
+          "hitStun": 0.45,
+          "effect": "shieldBash"
+        },
+        {
+          "name": "四段・猛衝盾撞",
+          "damage": 30,
+          "range": 3.2,
+          "arcDeg": 110,
+          "startup": 0.2,
+          "active": 0.16,
+          "recovery": 0.45,
+          "lunge": 3.5,
+          "knockback": 11.0,
+          "launch": 3.0,
+          "hitStop": 0.09,
+          "hitStun": 0.6,
+          "effect": "shieldBash"
+        }
+      ],
+      "chargeAttack": {
+        "name": "飛遁連擊",
+        "damage": 24,
+        "staminaCost": 30,
+        "cooldown": 4,
+        "startup": 0.28,
+        "active": 0.06,
+        "recovery": 0.3,
+        "lunge": 0,
+        "moveScale": 0,
+        "knockback": 4,
+        "launch": 1.5,
+        "hitStop": 0.04,
+        "hitStun": 0.45,
+        "_ricochetNote": "擲出戰盾：先飛向 firstRange 內的目標（沒有目標則直線飛 maxStraight 公尺），命中後在 bounceRange 內找下一個沒打過的敵人，最多 bounces 次，之後飛回玩家手上。",
+        "ricochet": {
+          "speed": 30,
+          "returnSpeed": 36,
+          "bounces": 6,
+          "bounceRange": 9,
+          "firstRange": 14,
+          "maxStraight": 12,
+          "hitRadius": 0.9,
+          "maxFlight": 4
+        }
+      },
+      "musou": {
+        "_note": "盾牌震地：startup 高高躍起（無敵）→ active 以盾擊地，三波衝擊波（pulses）由內向外擴散。",
+        "name": "盾牌震地",
+        "style": "shieldQuake",
+        "damage": 45,
+        "radius": 9,
+        "pulses": 3,
+        "cost": 100,
+        "startup": 0.8,
+        "active": 0.6,
+        "recovery": 0.6,
+        "knockback": 10,
+        "launch": 9,
+        "hitStun": 0.8,
+        "hitStop": 0.1,
+        "invulnerable": true,
+        "slowMoScale": 0.35,
+        "slowMoDuration": 0.9,
+        "cameraZoom": 0.72,
+        "shake": 1.0,
+        "shakeDuration": 0.9
+      },
+      "model": {
+        "type": "procedural",
+        "glb": null
+      },
+      "combat": {
+        "autoAimRange": 5.5,
+        "autoAimAssistDeg": 40,
+        "attackTurnSpeedDeg": 1440,
+        "inputBuffer": 0.3,
+        "comboResetTime": 0.35,
+        "finisherCooldown": 0.3,
+        "musouPerHit": 1,
+        "musouPerKill": 3,
+        "musouPerMission": 30
+      },
+      "defense": {
+        "hitStun": 0.3,
+        "invulnTime": 0.6,
+        "knockback": 3.5,
+        "superArmor": [
+          "charge",
+          "combo3"
+        ]
+      }
+    },
+    "elfRanger": {
+      "id": "elfRanger",
+      "implemented": false,
+      "name": "精靈遊俠",
+      "weapon": "twinBlades+longbow",
+      "role": "speed",
+      "chargeAttack": {
+        "name": "穿透箭"
+      },
+      "musou": {
+        "name": "千羽箭雨"
+      },
+      "model": {
+        "type": "procedural",
+        "glb": null
+      }
+    },
+    "dwarfWarrior": {
+      "id": "dwarfWarrior",
+      "implemented": false,
+      "name": "矮人戰士",
+      "weapon": "greataxe",
+      "role": "armorBreaker",
+      "chargeAttack": {
+        "name": "戰斧重擊"
+      },
+      "musou": {
+        "name": "大地崩裂"
+      },
+      "model": {
+        "type": "procedural",
+        "glb": null
+      }
+    },
+    "battleMage": {
+      "id": "battleMage",
+      "implemented": false,
+      "name": "人類戰鬥法師",
+      "weapon": "staff",
+      "role": "areaDamage",
+      "chargeAttack": {
+        "name": "火焰爆破"
+      },
+      "musou": {
+        "name": "隕星風暴"
+      },
+      "model": {
+        "type": "procedural",
+        "glb": null
+      }
+    }
+  }
+}

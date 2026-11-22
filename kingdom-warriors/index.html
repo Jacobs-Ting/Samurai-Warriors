@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%2214%22 fill=%22%231f3f8f%22 stroke=%22%23e3b647%22 stroke-width=%223%22/%3E%3C/svg%3E" />
+    <title>王國無雙：最後的黎明</title>
+    <link rel="stylesheet" href="./src/styles/main.css" />
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="game-canvas" tabindex="0"></canvas>
+      <div id="hud-root"></div>
+      <div id="loading" class="loading">
+        <div class="loading__title">王國無雙</div>
+        <div class="loading__sub">最後的黎明 — 載入戰場中…</div>
+      </div>
+    </div>
+    <script>
+      // 這是「原始碼」入口，需要 npm run dev 才能執行。
+      // 若被直接雙擊開啟（file://），提示改開打包好的單一檔案版本。
+      if (location.protocol === 'file:') {
+        window.addEventListener('DOMContentLoaded', function () {
+          var sub = document.querySelector('.loading__sub');
+          if (sub) {
+            setTimeout(function () {
+              if (window.__KW_BOOTED__) return; // 單一檔案版已成功啟動
+              document.getElementById('loading').classList.add('loading--error');
+              sub.textContent = '這是開發用的原始碼頁面，無法直接雙擊執行。\n請改開「無雙」資料夾裡的 index.html（單一檔案版），\n或在終端機執行 npm run dev。';
+            }, 600);
+          }
+        });
+      }
+    </script>
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>

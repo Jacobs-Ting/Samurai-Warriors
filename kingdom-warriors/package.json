@@ -1,0 +1,23 @@
+{
+  "name": "kingdom-warriors",
+  "private": true,
+  "version": "0.1.0",
+  "description": "王國無雙：最後的黎明 — Kingdom Warriors: The Last Dawn (2.5D 奇幻無雙動作遊戲)",
+  "type": "module",
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "build:play": "vite build && node -e \"require('fs').copyFileSync('dist/index.html','../index.html')\"",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "vite": "^8.3.8",
+    "vite-plugin-singlefile": "^2.3.4"
+  }
+}

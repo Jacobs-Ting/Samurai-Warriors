@@ -1,0 +1,13 @@
+# Netlify 部署設定：建置後發佈 dist/（單一 index.html，所有資源內嵌）
+[build]
+  command = "npm ci && npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Cache-Control = "public, max-age=600"

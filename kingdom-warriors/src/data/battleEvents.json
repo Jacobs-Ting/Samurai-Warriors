@@ -1,0 +1,112 @@
+{
+  "_comment": "戰場事件反應表（BattleEventDirector 讀取）。key = EventBus 事件名稱。toast=畫面中央提示；dialogue=劇情對話；morale=士氣變化（任務書第十節）；ping=小地圖閃爍位置來源（point / structure / enemy / position / player）；sound=音效；throttle=最短間隔秒數。文字可用 {point} {enemy} {objective} {squad} {hero} {heroRank} {heroWeapon} 代入（後三者依玩家選擇的英雄）。",
+  "MISSION_STARTED": {
+    "dialogue": {
+      "speaker": "{hero}",
+      "text": "守住城門！黎明不會在今天熄滅！"
+    }
+  },
+  "MISSION_OBJECTIVE_COMPLETED": {
+    "toast": "✔ {objective}"
+  },
+  "ALLIED_GATE_UNDER_ATTACK": {
+    "toast": "城門遭受攻擊！",
+    "ping": "structure",
+    "sound": "alarm",
+    "throttle": 10
+  },
+  "ALLIED_GATE_DESTROYED": {
+    "toast": "城門被突破！敵軍湧向主堡！",
+    "morale": {
+      "allied": -20
+    },
+    "ping": "structure",
+    "sound": "alarm",
+    "dialogue": {
+      "speaker": "王國守軍",
+      "text": "城門倒了！全員退守主堡！"
+    }
+  },
+  "STRUCTURE_UNDER_ATTACK": {
+    "toast": "主堡遭受攻擊！",
+    "ping": "structure",
+    "sound": "alarm",
+    "throttle": 10
+  },
+  "CAPTAIN_DEFEATED": {
+    "toast": "{point}隊長已被擊敗！可以佔領據點",
+    "morale": {
+      "enemy": -15
+    },
+    "ping": "point"
+  },
+  "CAPTURE_POINT_CONTESTED": {
+    "ping": "point"
+  },
+  "CAPTURE_POINT_CAPTURED": {
+    "toast": "已佔領 {point}！敵方增援停止，友軍進駐",
+    "morale": {
+      "allied": 10
+    },
+    "ping": "point"
+  },
+  "ENEMY_GENERAL_APPEARED": {
+    "toast": "敵軍隊長「{enemy}」現身獸人本陣！",
+    "ping": "enemy",
+    "sound": "horn",
+    "dialogue": {
+      "speaker": "格拉茲",
+      "text": "人類的{heroRank}……我會親手折斷你的{heroWeapon}！"
+    }
+  },
+  "ENEMY_GENERAL_DEFEATED": {
+    "morale": {
+      "enemy": -15
+    },
+    "ping": "enemy"
+  },
+  "BOSS_PHASE_CHANGED": {
+    "toast": "格拉茲吹響戰號，陷入狂暴！",
+    "sound": "horn",
+    "ping": "enemy",
+    "dialogue": {
+      "speaker": "格拉茲",
+      "text": "還不夠！戰號響起，部落的戰士們，撕碎他們！"
+    }
+  },
+  "ALLIED_REINFORCEMENT_ARRIVED": {
+    "toast": "王國援軍抵達！",
+    "morale": {
+      "allied": 25
+    },
+    "ping": "position",
+    "sound": "horn",
+    "dialogue": {
+      "speaker": "援軍隊長",
+      "text": "王都第二大隊到！{heroRank}大人，聽候差遣！"
+    }
+  },
+  "ALLIED_COMMANDER_DEFEATED": {
+    "toast": "東翼守備隊長布蘭娜陣亡……",
+    "morale": {
+      "allied": -15
+    },
+    "ping": "position",
+    "dialogue": {
+      "speaker": "王國守軍",
+      "text": "布蘭娜隊長倒下了！東翼崩潰了！"
+    }
+  },
+  "ALLY_SQUAD_UNDER_ATTACK": {
+    "toast": "{squad}遭到攻擊！（按 3 支援東翼）",
+    "ping": "position",
+    "throttle": 25,
+    "dialogue": {
+      "speaker": "布蘭娜",
+      "text": "東翼頂不住了！請求支援！"
+    }
+  },
+  "ENEMY_REINFORCEMENT_ARRIVED": {
+    "ping": "point"
+  }
+}

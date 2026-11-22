@@ -1,0 +1,222 @@
+{
+  "_comment": "友軍資料（與 enemies.json 同結構；同樣由 Enemy 類別承載狀態與物理）。",
+  "types": {
+    "alliedSoldier": {
+      "id": "alliedSoldier",
+      "name": "王國步兵",
+      "implemented": true,
+      "faction": "allied",
+      "role": "soldier",
+      "model": "alliedSoldier",
+      "maxHp": 140,
+      "defense": 3,
+      "radius": 0.5,
+      "height": 1.85,
+      "mass": 1.0,
+      "knockbackScale": 0.8,
+      "moveSpeed": 4.3,
+      "acceleration": 16,
+      "turnSpeedDeg": 420,
+      "ai": {
+        "engageRange": 7,
+        "leash": 11
+      },
+      "attack": {
+        "damage": 10,
+        "range": 1.7,
+        "arcDeg": 90,
+        "windup": 0.4,
+        "strike": 0.12,
+        "recovery": 0.5,
+        "lunge": 1.0,
+        "cooldown": [
+          1.1,
+          2.0
+        ]
+      }
+    },
+    "alliedCommander": {
+      "id": "alliedCommander",
+      "name": "東翼守備隊長 布蘭娜",
+      "implemented": true,
+      "faction": "allied",
+      "role": "commander",
+      "model": "alliedSoldier",
+      "modelScale": 1.12,
+      "tint": "#ffe8b0",
+      "maxHp": 420,
+      "defense": 6,
+      "radius": 0.55,
+      "height": 2.05,
+      "mass": 1.6,
+      "knockbackScale": 0.6,
+      "poise": 5,
+      "moveSpeed": 4.3,
+      "acceleration": 16,
+      "turnSpeedDeg": 420,
+      "ai": {
+        "engageRange": 7,
+        "leash": 9
+      },
+      "attack": {
+        "damage": 16,
+        "range": 1.9,
+        "arcDeg": 110,
+        "windup": 0.45,
+        "strike": 0.12,
+        "recovery": 0.5,
+        "lunge": 1.2,
+        "cooldown": [
+          1.0,
+          1.8
+        ]
+      }
+    },
+    "skeletonWarrior": {
+      "id": "skeletonWarrior",
+      "name": "骷髏步兵",
+      "implemented": true,
+      "faction": "allied",
+      "role": "summon",
+      "model": "skeletonWarrior",
+      "_note": "死靈法師召喚物：跟隨玩家（不屬於任何部隊），有存在時間；陣亡不影響士氣。",
+      "maxHp": 90,
+      "defense": 2,
+      "radius": 0.45,
+      "height": 1.8,
+      "mass": 0.8,
+      "knockbackScale": 1.0,
+      "moveSpeed": 5.6,
+      "acceleration": 20,
+      "turnSpeedDeg": 540,
+      "ai": {
+        "engageRange": 8,
+        "leash": 10
+      },
+      "attack": {
+        "damage": 14,
+        "range": 1.7,
+        "arcDeg": 90,
+        "windup": 0.35,
+        "strike": 0.12,
+        "recovery": 0.45,
+        "lunge": 1.0,
+        "cooldown": [
+          0.8,
+          1.5
+        ]
+      }
+    },
+    "caravanCaptain": {
+      "id": "caravanCaptain",
+      "name": "商隊隊長 哈林",
+      "implemented": true,
+      "faction": "allied",
+      "role": "commander",
+      "model": "alliedSoldier",
+      "modelScale": 1.12,
+      "tint": "#f2d8a0",
+      "maxHp": 420,
+      "defense": 6,
+      "radius": 0.55,
+      "height": 2.05,
+      "mass": 1.6,
+      "knockbackScale": 0.6,
+      "poise": 5,
+      "moveSpeed": 4.3,
+      "acceleration": 16,
+      "turnSpeedDeg": 420,
+      "ai": {
+        "engageRange": 7,
+        "leash": 9
+      },
+      "attack": {
+        "damage": 16,
+        "range": 1.9,
+        "arcDeg": 110,
+        "windup": 0.45,
+        "strike": 0.12,
+        "recovery": 0.5,
+        "lunge": 1.2,
+        "cooldown": [
+          1.0,
+          1.8
+        ]
+      }
+    },
+    "paladinCaptain": {
+      "id": "paladinCaptain",
+      "name": "聖騎士隊長 艾琳",
+      "implemented": true,
+      "faction": "allied",
+      "role": "commander",
+      "model": "alliedSoldier",
+      "modelScale": 1.12,
+      "tint": "#f4ecff",
+      "maxHp": 420,
+      "defense": 6,
+      "radius": 0.55,
+      "height": 2.05,
+      "mass": 1.6,
+      "knockbackScale": 0.6,
+      "poise": 5,
+      "moveSpeed": 4.3,
+      "acceleration": 16,
+      "turnSpeedDeg": 420,
+      "ai": {
+        "engageRange": 7,
+        "leash": 9
+      },
+      "attack": {
+        "damage": 16,
+        "range": 1.9,
+        "arcDeg": 110,
+        "windup": 0.45,
+        "strike": 0.12,
+        "recovery": 0.5,
+        "lunge": 1.2,
+        "cooldown": [
+          1.0,
+          1.8
+        ]
+      }
+    },
+    "castleRetainer": {
+      "id": "castleRetainer",
+      "name": "櫻華城家老 千代",
+      "implemented": true,
+      "faction": "allied",
+      "role": "commander",
+      "model": "alliedSoldier",
+      "modelScale": 1.12,
+      "tint": "#ffd8e4",
+      "maxHp": 420,
+      "defense": 6,
+      "radius": 0.55,
+      "height": 2.05,
+      "mass": 1.6,
+      "knockbackScale": 0.6,
+      "poise": 5,
+      "moveSpeed": 4.3,
+      "acceleration": 16,
+      "turnSpeedDeg": 420,
+      "ai": {
+        "engageRange": 7,
+        "leash": 9
+      },
+      "attack": {
+        "damage": 16,
+        "range": 1.9,
+        "arcDeg": 110,
+        "windup": 0.45,
+        "strike": 0.12,
+        "recovery": 0.5,
+        "lunge": 1.2,
+        "cooldown": [
+          1.0,
+          1.8
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,1112 @@
+{
+ "_comment": "任務資料（MissionManager 讀取）。steps 依序進行；每個 step 的 objectives 全部完成即進入下一步。actions：spawnWave / activatePoints / spawnGeneral / message。objective 類型：defeatWave / capture / defeatGeneral。 spawnAllies：派出友軍部隊（joinMobile=加入可指揮部隊）。 章節可另附 battleEvents（覆寫 battleEvents.json 的同名事件）。",
+ "chapter1": {
+  "id": "chapter1",
+  "title": "第一章　黎明要塞",
+  "intro": "獸人大軍兵臨城下！守住黎明要塞！",
+  "musouPerObjective": 30,
+  "steps": [
+   {
+    "id": "repel-vanguard",
+    "objectives": [
+     {
+      "id": "o1",
+      "type": "defeatWave",
+      "wave": "vanguard",
+      "text": "擊退第一波獸人"
+     }
+    ],
+    "onStart": [
+     {
+      "type": "spawnWave",
+      "wave": "vanguard",
+      "target": "player",
+      "groups": [
+       {
+        "x": 0,
+        "z": 6,
+        "composition": [
+         {
+          "type": "goblin",
+          "count": 6
+         },
+         {
+          "type": "orcInfantry",
+          "count": 4
+         }
+        ]
+       },
+       {
+        "x": -12,
+        "z": 10,
+        "composition": [
+         {
+          "type": "goblin",
+          "count": 4
+         },
+         {
+          "type": "orcInfantry",
+          "count": 1
+         }
+        ]
+       },
+       {
+        "x": 12,
+        "z": 10,
+        "composition": [
+         {
+          "type": "goblin",
+          "count": 4
+         },
+         {
+          "type": "orcInfantry",
+          "count": 1
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "defend-gate",
+    "objectives": [
+     {
+      "id": "o2",
+      "type": "defeatWave",
+      "wave": "siege",
+      "text": "防守中央城門"
+     }
+    ],
+    "onStart": [
+     {
+      "type": "message",
+      "text": "攻城部隊逼近城門！",
+      "event": "ALLIED_GATE_UNDER_ATTACK"
+     },
+     {
+      "type": "spawnWave",
+      "wave": "siege",
+      "target": "gate",
+      "groups": [
+       {
+        "x": -3,
+        "z": -14,
+        "composition": [
+         {
+          "type": "goblin",
+          "count": 6
+         },
+         {
+          "type": "orcInfantry",
+          "count": 4
+         }
+        ]
+       },
+       {
+        "x": 22,
+        "z": 6,
+        "composition": [
+         {
+          "type": "goblin",
+          "count": 4
+         },
+         {
+          "type": "orcInfantry",
+          "count": 2
+         }
+        ]
+       },
+       {
+        "x": -22,
+        "z": 6,
+        "composition": [
+         {
+          "type": "goblin",
+          "count": 4
+         },
+         {
+          "type": "orcInfantry",
+          "count": 2
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "capture-camps",
+    "objectives": [
+     {
+      "id": "o3",
+      "type": "capture",
+      "point": "west-camp",
+      "text": "奪取西側營寨"
+     },
+     {
+      "id": "o4",
+      "type": "capture",
+      "point": "east-camp",
+      "text": "奪取東側營寨"
+     }
+    ],
+    "onStart": [
+     {
+      "type": "message",
+      "text": "反攻！擊敗據點隊長並佔領營寨",
+      "event": "ENEMY_REINFORCEMENT_ARRIVED"
+     },
+     {
+      "type": "activatePoints",
+      "points": [
+       "west-camp",
+       "east-camp"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "defeat-general",
+    "objectives": [
+     {
+      "id": "o5",
+      "type": "defeatGeneral",
+      "point": "orc-warcamp",
+      "text": "擊敗敵軍隊長"
+     }
+    ],
+    "onStart": [
+     {
+      "type": "spawnAllies",
+      "squad": "reinforcement",
+      "name": "王都第二大隊",
+      "composition": [
+       {
+        "type": "alliedSoldier",
+        "count": 8
+       }
+      ],
+      "x": -62,
+      "z": 30,
+      "joinMobile": true,
+      "event": "ALLIED_REINFORCEMENT_ARRIVED"
+     },
+     {
+      "type": "activatePoints",
+      "points": [
+       "orc-warcamp"
+      ]
+     },
+     {
+      "type": "spawnGeneral",
+      "point": "orc-warcamp"
+     }
+    ]
+   }
+  ]
+ },
+ "chapter2": {
+  "id": "chapter2",
+  "title": "第二章　灼砂峽谷",
+  "intro": "沙海裡的怪獸甦醒了！守住灼砂前哨！",
+  "musouPerObjective": 30,
+  "steps": [
+   {
+    "id": "repel-ambush",
+    "objectives": [
+     {
+      "id": "o1",
+      "type": "defeatWave",
+      "wave": "ambush",
+      "text": "擊退沙蟲伏擊"
+     }
+    ],
+    "onStart": [
+     {
+      "type": "spawnWave",
+      "wave": "ambush",
+      "target": "player",
+      "groups": [
+       {
+        "x": 0,
+        "z": 4,
+        "composition": [
+         {
+          "type": "sandWorm",
+          "count": 5
+         },
+         {
+          "type": "giantScorpion",
+          "count": 1
+         }
+        ]
+       },
+       {
+        "x": -14,
+        "z": 10,
+        "composition": [
+         {
+          "type": "sandWorm",
+          "count": 3
+         }
+        ]
+       },
+       {
+        "x": 14,
+        "z": 10,
+        "composition": [
+         {
+          "type": "sandWorm",
+          "count": 3
+         },
+         {
+          "type": "giantScorpion",
+          "count": 1
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "defend-gate",
+    "objectives": [
+     {
+      "id": "o2",
+      "type": "defeatWave",
+      "wave": "swarm",
+      "text": "守住前哨城門"
+     }
+    ],
+    "onStart": [
+     {
+      "type": "message",
+      "text": "蟲群朝前哨湧來！",
+      "event": "ALLIED_GATE_UNDER_ATTACK"
+     },
+     {
+      "type": "spawnWave",
+      "wave": "swarm",
+      "target": "gate",
+      "groups": [
+       {
+        "x": -3,
+        "z": -14,
+        "composition": [
+         {
+          "type": "giantScorpion",
+          "count": 3
+         },
+         {
+          "type": "sandWorm",
+          "count": 3
+         }
+        ]
+       },
+       {
+        "x": 22,
+        "z": 6,
+        "composition": [
+         {
+          "type": "spiderling",
+          "count": 4
+         },
+         {
+          "type": "sandWorm",
+          "count": 2
+         }
+        ]
+       },
+       {
+        "x": -22,
+        "z": 6,
+        "composition": [
+         {
+          "type": "spiderling",
+          "count": 4
+         },
+         {
+          "type": "giantScorpion",
+          "count": 1
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "purge-nests",
+    "objectives": [
+     {
+      "id": "o3",
+      "type": "capture",
+      "point": "west-nest",
+      "text": "淨化西側毒蠍巢"
+     },
+     {
+      "id": "o4",
+      "type": "capture",
+      "point": "east-nest",
+      "text": "淨化東側沙蟲巢"
+     }
+    ],
+    "onStart": [
+     {
+      "type": "message",
+      "text": "反攻！擊敗巢穴首領並淨化巢穴",
+      "event": "ENEMY_REINFORCEMENT_ARRIVED"
+     },
+     {
+      "type": "activatePoints",
+      "points": [
+       "west-nest",
+       "east-nest"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "slay-spider",
+    "objectives": [
+     {
+      "id": "o5",
+      "type": "defeatGeneral",
+      "point": "spider-lair",
+      "text": "討伐巨蛛 薩拉卡"
+     }
+    ],
+    "onStart": [
+     {
+      "type": "spawnAllies",
+      "squad": "reinforcement",
+      "name": "王國遊騎兵",
+      "composition": [
+       {
+        "type": "alliedSoldier",
+        "count": 8
+       }
+      ],
+      "x": -60,
+      "z": 30,
+      "joinMobile": true,
+      "event": "ALLIED_REINFORCEMENT_ARRIVED"
+     },
+     {
+      "type": "activatePoints",
+      "points": [
+       "spider-lair"
+      ]
+     },
+     {
+      "type": "spawnGeneral",
+      "point": "spider-lair"
+     }
+    ]
+   }
+  ],
+  "battleEvents": {
+   "MISSION_STARTED": {
+    "dialogue": {
+     "speaker": "{hero}",
+     "text": "地面在震動……沙子底下有東西！守住前哨！"
+    }
+   },
+   "ALLIED_GATE_UNDER_ATTACK": {
+    "toast": "前哨城門遭受攻擊！",
+    "ping": "structure",
+    "sound": "alarm",
+    "throttle": 10
+   },
+   "ALLIED_GATE_DESTROYED": {
+    "toast": "城門被撞破！蟲群湧向指揮所！",
+    "morale": {
+     "allied": -20
+    },
+    "ping": "structure",
+    "sound": "alarm",
+    "dialogue": {
+     "speaker": "前哨守軍",
+     "text": "城門撐不住了！退守指揮所！"
+    }
+   },
+   "STRUCTURE_UNDER_ATTACK": {
+    "toast": "指揮所遭受攻擊！",
+    "ping": "structure",
+    "sound": "alarm",
+    "throttle": 10
+   },
+   "CAPTAIN_DEFEATED": {
+    "toast": "{point}的首領倒下了！可以淨化巢穴",
+    "morale": {
+     "enemy": -15
+    },
+    "ping": "point"
+   },
+   "CAPTURE_POINT_CAPTURED": {
+    "toast": "已淨化 {point}！怪物不再從這裡湧出",
+    "morale": {
+     "allied": 10
+    },
+    "ping": "point"
+   },
+   "ENEMY_GENERAL_APPEARED": {
+    "toast": "巨蛛「{enemy}」從巢窟深處爬出來了！",
+    "ping": "enemy",
+    "sound": "horn",
+    "dialogue": {
+     "speaker": "薩拉卡",
+     "text": "嘶……又一個迷路的{heroRank}，正好當我孩子們的晚餐。"
+    }
+   },
+   "BOSS_PHASE_CHANGED": {
+    "toast": "薩拉卡發狂了，幼蛛從巢裡湧出！",
+    "sound": "horn",
+    "ping": "enemy",
+    "dialogue": {
+     "speaker": "薩拉卡",
+     "text": "孩子們——出來吧！把他們纏起來！"
+    }
+   },
+   "ALLIED_REINFORCEMENT_ARRIVED": {
+    "toast": "王國遊騎兵抵達！",
+    "morale": {
+     "allied": 25
+    },
+    "ping": "position",
+    "sound": "horn",
+    "dialogue": {
+     "speaker": "遊騎兵隊長",
+     "text": "遊騎兵到！{heroRank}大人，巢窟的路我們來開！"
+    }
+   },
+   "ALLIED_COMMANDER_DEFEATED": {
+    "toast": "商隊隊長哈林陣亡……",
+    "morale": {
+     "allied": -15
+    },
+    "ping": "position",
+    "dialogue": {
+     "speaker": "前哨守軍",
+     "text": "哈林隊長被拖進沙裡了！商隊完了！"
+    }
+   },
+   "ALLY_SQUAD_UNDER_ATTACK": {
+    "toast": "{squad}遭到蟲群襲擊！（按 3 支援商隊）",
+    "ping": "position",
+    "throttle": 25,
+    "dialogue": {
+     "speaker": "哈林",
+     "text": "沙底下全是蟲！快派人來！"
+    }
+   },
+   "ENEMY_REINFORCEMENT_ARRIVED": {
+    "ping": "point"
+   }
+  }
+ },
+ "chapter3": {
+  "id": "chapter3",
+  "title": "第三章　地獄戰場",
+  "intro": "血月升起，地獄之門洞開！守住聖焰營地！",
+  "musouPerObjective": 30,
+  "steps": [
+   {
+    "id": "repel-imps",
+    "objectives": [
+     {
+      "id": "o1",
+      "type": "defeatWave",
+      "wave": "imps",
+      "text": "擊退小惡魔先鋒"
+     }
+    ],
+    "onStart": [
+     {
+      "type": "spawnWave",
+      "wave": "imps",
+      "target": "player",
+      "groups": [
+       {
+        "x": 0,
+        "z": 2,
+        "composition": [
+         {
+          "type": "imp",
+          "count": 6
+         }
+        ]
+       },
+       {
+        "x": -14,
+        "z": 8,
+        "composition": [
+         {
+          "type": "imp",
+          "count": 3
+         },
+         {
+          "type": "pumpkinKnight",
+          "count": 1
+         }
+        ]
+       },
+       {
+        "x": 14,
+        "z": 8,
+        "composition": [
+         {
+          "type": "imp",
+          "count": 3
+         },
+         {
+          "type": "pumpkinKnight",
+          "count": 1
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "hold-gate",
+    "objectives": [
+     {
+      "id": "o2",
+      "type": "defeatWave",
+      "wave": "riders",
+      "text": "守住聖焰營門"
+     }
+    ],
+    "onStart": [
+     {
+      "type": "message",
+      "text": "南瓜騎士團朝營門衝鋒！",
+      "event": "ALLIED_GATE_UNDER_ATTACK"
+     },
+     {
+      "type": "spawnWave",
+      "wave": "riders",
+      "target": "gate",
+      "groups": [
+       {
+        "x": -3,
+        "z": -14,
+        "composition": [
+         {
+          "type": "pumpkinKnight",
+          "count": 4
+         },
+         {
+          "type": "imp",
+          "count": 2
+         }
+        ]
+       },
+       {
+        "x": 22,
+        "z": 6,
+        "composition": [
+         {
+          "type": "imp",
+          "count": 5
+         },
+         {
+          "type": "pumpkinKnight",
+          "count": 1
+         }
+        ]
+       },
+       {
+        "x": -22,
+        "z": 6,
+        "composition": [
+         {
+          "type": "imp",
+          "count": 5
+         },
+         {
+          "type": "pumpkinKnight",
+          "count": 1
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "cleanse",
+    "objectives": [
+     {
+      "id": "o3",
+      "type": "capture",
+      "point": "west-graveyard",
+      "text": "淨化荒骨墓園"
+     },
+     {
+      "id": "o4",
+      "type": "capture",
+      "point": "east-altar",
+      "text": "摧毀血月祭壇"
+     }
+    ],
+    "onStart": [
+     {
+      "type": "message",
+      "text": "反攻！擊敗首領並淨化墓園與祭壇",
+      "event": "ENEMY_REINFORCEMENT_ARRIVED"
+     },
+     {
+      "type": "activatePoints",
+      "points": [
+       "west-graveyard",
+       "east-altar"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "slay-king",
+    "objectives": [
+     {
+      "id": "o5",
+      "type": "defeatGeneral",
+      "point": "hell-gate",
+      "text": "討伐南瓜魔王 卡波拉"
+     }
+    ],
+    "onStart": [
+     {
+      "type": "spawnAllies",
+      "squad": "reinforcement",
+      "name": "聖光十字軍",
+      "composition": [
+       {
+        "type": "alliedSoldier",
+        "count": 8
+       }
+      ],
+      "x": -60,
+      "z": 30,
+      "joinMobile": true,
+      "event": "ALLIED_REINFORCEMENT_ARRIVED"
+     },
+     {
+      "type": "activatePoints",
+      "points": [
+       "hell-gate"
+      ]
+     },
+     {
+      "type": "spawnGeneral",
+      "point": "hell-gate"
+     }
+    ]
+   }
+  ],
+  "battleEvents": {
+   "MISSION_STARTED": {
+    "dialogue": {
+     "speaker": "{hero}",
+     "text": "這就是地獄……到處都是南瓜燈跟墳墓。守住營地，別讓它們越過聖焰！"
+    }
+   },
+   "ALLIED_GATE_UNDER_ATTACK": {
+    "toast": "聖焰營門遭受攻擊！",
+    "ping": "structure",
+    "sound": "alarm",
+    "throttle": 10
+   },
+   "ALLIED_GATE_DESTROYED": {
+    "toast": "營門被攻破！魔物湧向大教堂！",
+    "morale": {
+     "allied": -20
+    },
+    "ping": "structure",
+    "sound": "alarm",
+    "dialogue": {
+     "speaker": "聖焰守衛",
+     "text": "營門倒了！退守大教堂！"
+    }
+   },
+   "STRUCTURE_UNDER_ATTACK": {
+    "toast": "聖焰大教堂遭受攻擊！",
+    "ping": "structure",
+    "sound": "alarm",
+    "throttle": 10
+   },
+   "CAPTAIN_DEFEATED": {
+    "toast": "{point}的首領被擊敗了！可以淨化",
+    "morale": {
+     "enemy": -15
+    },
+    "ping": "point"
+   },
+   "CAPTURE_POINT_CAPTURED": {
+    "toast": "已淨化 {point}！聖光驅散了黑暗",
+    "morale": {
+     "allied": 10
+    },
+    "ping": "point"
+   },
+   "ENEMY_GENERAL_APPEARED": {
+    "toast": "「{enemy}」從地獄之門現身了！",
+    "ping": "enemy",
+    "sound": "horn",
+    "dialogue": {
+     "speaker": "卡波拉",
+     "text": "嘻嘻嘻……不給糖就搗蛋！小小{heroRank}，你的頭會是我最棒的南瓜燈！"
+    }
+   },
+   "BOSS_PHASE_CHANGED": {
+    "toast": "卡波拉的頭燒得更旺了，小惡魔湧出地獄之門！",
+    "sound": "horn",
+    "ping": "enemy",
+    "dialogue": {
+     "speaker": "卡波拉",
+     "text": "派對才剛開始呢！孩子們，出來玩吧！"
+    }
+   },
+   "ALLIED_REINFORCEMENT_ARRIVED": {
+    "toast": "聖光十字軍抵達！",
+    "morale": {
+     "allied": 25
+    },
+    "ping": "position",
+    "sound": "horn",
+    "dialogue": {
+     "speaker": "十字軍隊長",
+     "text": "聖光十字軍到！{heroRank}大人，一起把南瓜砸爛！"
+    }
+   },
+   "ALLIED_COMMANDER_DEFEATED": {
+    "toast": "聖騎士隊長艾琳陣亡……",
+    "morale": {
+     "allied": -15
+    },
+    "ping": "position",
+    "dialogue": {
+     "speaker": "聖焰守衛",
+     "text": "艾琳隊長倒下了！東翼撐不住了！"
+    }
+   },
+   "ALLY_SQUAD_UNDER_ATTACK": {
+    "toast": "{squad}遭到小惡魔圍攻！（按 3 支援東翼）",
+    "ping": "position",
+    "throttle": 25,
+    "dialogue": {
+     "speaker": "艾琳",
+     "text": "小惡魔太多了！請求支援！"
+    }
+   },
+   "ENEMY_REINFORCEMENT_ARRIVED": {
+    "ping": "point"
+   }
+  }
+ },
+ "chapter4": {
+  "id": "chapter4",
+  "title": "第四章　櫻華戰國",
+  "intro": "櫻花紛飛之中，浪人大軍逼近櫻華城！",
+  "musouPerObjective": 30,
+  "steps": [
+   {
+    "id": "repel-ronin",
+    "objectives": [
+     {
+      "id": "o1",
+      "type": "defeatWave",
+      "wave": "ronin",
+      "text": "擊退浪人先鋒"
+     }
+    ],
+    "onStart": [
+     {
+      "type": "spawnWave",
+      "wave": "ronin",
+      "target": "player",
+      "groups": [
+       {
+        "x": 0,
+        "z": 2,
+        "composition": [
+         {
+          "type": "ronin",
+          "count": 6
+         }
+        ]
+       },
+       {
+        "x": -14,
+        "z": 8,
+        "composition": [
+         {
+          "type": "ronin",
+          "count": 3
+         },
+         {
+          "type": "samurai",
+          "count": 1
+         }
+        ]
+       },
+       {
+        "x": 14,
+        "z": 8,
+        "composition": [
+         {
+          "type": "ronin",
+          "count": 3
+         },
+         {
+          "type": "samurai",
+          "count": 1
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "hold-gate",
+    "objectives": [
+     {
+      "id": "o2",
+      "type": "defeatWave",
+      "wave": "assault",
+      "text": "守住大手門"
+     }
+    ],
+    "onStart": [
+     {
+      "type": "message",
+      "text": "武士隊朝大手門殺來！",
+      "event": "ALLIED_GATE_UNDER_ATTACK"
+     },
+     {
+      "type": "spawnWave",
+      "wave": "assault",
+      "target": "gate",
+      "groups": [
+       {
+        "x": -3,
+        "z": -14,
+        "composition": [
+         {
+          "type": "samurai",
+          "count": 4
+         },
+         {
+          "type": "ronin",
+          "count": 2
+         }
+        ]
+       },
+       {
+        "x": 22,
+        "z": 6,
+        "composition": [
+         {
+          "type": "ronin",
+          "count": 5
+         },
+         {
+          "type": "samurai",
+          "count": 1
+         }
+        ]
+       },
+       {
+        "x": -22,
+        "z": 6,
+        "composition": [
+         {
+          "type": "ronin",
+          "count": 5
+         },
+         {
+          "type": "samurai",
+          "count": 1
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "counter",
+    "objectives": [
+     {
+      "id": "o3",
+      "type": "capture",
+      "point": "west-hideout",
+      "text": "攻下浪人山寨"
+     },
+     {
+      "id": "o4",
+      "type": "capture",
+      "point": "east-jinya",
+      "text": "攻下武士陣屋"
+     }
+    ],
+    "onStart": [
+     {
+      "type": "message",
+      "text": "反攻！擊敗據點大將，攻下山寨與陣屋",
+      "event": "ENEMY_REINFORCEMENT_ARRIVED"
+     },
+     {
+      "type": "activatePoints",
+      "points": [
+       "west-hideout",
+       "east-jinya"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "slay-warlord",
+    "objectives": [
+     {
+      "id": "o5",
+      "type": "defeatGeneral",
+      "point": "shura-honjin",
+      "text": "討伐修羅大將 朧月玄齋"
+     }
+    ],
+    "onStart": [
+     {
+      "type": "spawnAllies",
+      "squad": "reinforcement",
+      "name": "櫻華城援軍",
+      "composition": [
+       {
+        "type": "alliedSoldier",
+        "count": 8
+       }
+      ],
+      "x": -60,
+      "z": 30,
+      "joinMobile": true,
+      "event": "ALLIED_REINFORCEMENT_ARRIVED"
+     },
+     {
+      "type": "activatePoints",
+      "points": [
+       "shura-honjin"
+      ]
+     },
+     {
+      "type": "spawnGeneral",
+      "point": "shura-honjin"
+     }
+    ]
+   }
+  ],
+  "battleEvents": {
+   "MISSION_STARTED": {
+    "dialogue": {
+     "speaker": "{hero}",
+     "text": "好美的櫻花……可惜這裡正在打仗。守住櫻華城，別讓浪人越過大手門！"
+    }
+   },
+   "ALLIED_GATE_UNDER_ATTACK": {
+    "toast": "大手門遭受攻擊！",
+    "ping": "structure",
+    "sound": "alarm",
+    "throttle": 10
+   },
+   "ALLIED_GATE_DESTROYED": {
+    "toast": "大手門被攻破！敵軍湧向天守！",
+    "morale": {
+     "allied": -20
+    },
+    "ping": "structure",
+    "sound": "alarm",
+    "dialogue": {
+     "speaker": "櫻華城守衛",
+     "text": "大手門破了！退守天守！"
+    }
+   },
+   "STRUCTURE_UNDER_ATTACK": {
+    "toast": "櫻華城天守遭受攻擊！",
+    "ping": "structure",
+    "sound": "alarm",
+    "throttle": 10
+   },
+   "CAPTAIN_DEFEATED": {
+    "toast": "{point}的大將被擊敗了！可以攻下",
+    "morale": {
+     "enemy": -15
+    },
+    "ping": "point"
+   },
+   "CAPTURE_POINT_CAPTURED": {
+    "toast": "已攻下 {point}！",
+    "morale": {
+     "allied": 10
+    },
+    "ping": "point"
+   },
+   "ENEMY_GENERAL_APPEARED": {
+    "toast": "「{enemy}」在修羅本陣現身了！",
+    "ping": "enemy",
+    "sound": "horn",
+    "dialogue": {
+     "speaker": "朧月玄齋",
+     "text": "異國的{heroRank}嗎……櫻花落盡之前，就讓你見識修羅之刃。"
+    }
+   },
+   "BOSS_PHASE_CHANGED": {
+    "toast": "朧月玄齋殺氣暴漲，浪人與武士前來助陣！",
+    "sound": "horn",
+    "ping": "enemy",
+    "dialogue": {
+     "speaker": "朧月玄齋",
+     "text": "有意思。眾人聽令——圍住他！"
+    }
+   },
+   "ALLIED_REINFORCEMENT_ARRIVED": {
+    "toast": "櫻華城援軍抵達！",
+    "morale": {
+     "allied": 25
+    },
+    "ping": "position",
+    "sound": "horn",
+    "dialogue": {
+     "speaker": "援軍隊長",
+     "text": "櫻華城援軍到！{heroRank}大人，與我等一同討伐修羅大將！"
+    }
+   },
+   "ALLIED_COMMANDER_DEFEATED": {
+    "toast": "家老千代陣亡……",
+    "morale": {
+     "allied": -15
+    },
+    "ping": "position",
+    "dialogue": {
+     "speaker": "櫻華城守衛",
+     "text": "千代大人倒下了！東翼撐不住了！"
+    }
+   },
+   "ALLY_SQUAD_UNDER_ATTACK": {
+    "toast": "{squad}遭到武士圍攻！（按 3 支援東翼）",
+    "ping": "position",
+    "throttle": 25,
+    "dialogue": {
+     "speaker": "千代",
+     "text": "武士隊攻過來了！請求支援！"
+    }
+   },
+   "ENEMY_REINFORCEMENT_ARRIVED": {
+    "ping": "point"
+   }
+  }
+ }
+}

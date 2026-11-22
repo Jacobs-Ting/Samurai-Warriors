@@ -1,0 +1,1260 @@
+{
+  "_comment": "敵軍資料。時間單位秒、距離公尺。ai.* 為行為參數（engageRange=攻城部隊被玩家吸引的距離、leash=精英離開據點的最大距離）；attack.* 為攻擊時序；siegeDamage=攻擊城門/主堡的傷害；poise=霸體值（擊退力低於此值不會硬直）；model/modelScale/tint=模型與變體。allyEngageRange=與友軍交戰的距離。boss/bossMoves=Boss 專用招式。",
+  "types": {
+    "goblin": {
+      "id": "goblin",
+      "name": "哥布林",
+      "implemented": true,
+      "maxHp": 40,
+      "defense": 0,
+      "radius": 0.45,
+      "height": 1.2,
+      "mass": 0.7,
+      "knockbackScale": 1.3,
+      "moveSpeed": 4.4,
+      "musouReward": 1,
+      "color": "#7f9a3a",
+      "acceleration": 18,
+      "turnSpeedDeg": 540,
+      "ai": {
+        "sightRange": 22,
+        "surroundRadius": [
+          3.2,
+          4.6
+        ],
+        "strafeSpeed": 1.6,
+        "retreatHpRatio": 0.3,
+        "retreatChance": 0.5,
+        "retreatTime": 2.0,
+        "patrolRadius": 6,
+        "engageRange": 12,
+        "disengageRange": 26,
+        "allyEngageRange": 6
+      },
+      "attack": {
+        "damage": 8,
+        "range": 1.5,
+        "arcDeg": 70,
+        "windup": 0.45,
+        "strike": 0.12,
+        "recovery": 0.45,
+        "lunge": 2.0,
+        "cooldown": [
+          1.4,
+          2.6
+        ]
+      },
+      "siegeDamage": 4,
+      "model": "goblin"
+    },
+    "orcInfantry": {
+      "id": "orcInfantry",
+      "name": "獸人步兵",
+      "implemented": true,
+      "maxHp": 90,
+      "defense": 2,
+      "radius": 0.6,
+      "height": 1.9,
+      "mass": 1.0,
+      "knockbackScale": 1.0,
+      "moveSpeed": 3.5,
+      "musouReward": 2,
+      "color": "#5d7350",
+      "acceleration": 14,
+      "turnSpeedDeg": 360,
+      "ai": {
+        "sightRange": 22,
+        "surroundRadius": [
+          3.6,
+          5.2
+        ],
+        "strafeSpeed": 1.2,
+        "retreatHpRatio": 0,
+        "retreatChance": 0,
+        "retreatTime": 0,
+        "patrolRadius": 5,
+        "engageRange": 12,
+        "disengageRange": 26,
+        "allyEngageRange": 6
+      },
+      "attack": {
+        "damage": 16,
+        "range": 1.9,
+        "arcDeg": 90,
+        "windup": 0.65,
+        "strike": 0.14,
+        "recovery": 0.6,
+        "lunge": 1.5,
+        "cooldown": [
+          1.8,
+          3.2
+        ]
+      },
+      "siegeDamage": 8,
+      "model": "orcInfantry"
+    },
+    "orcShieldbearer": {
+      "id": "orcShieldbearer",
+      "name": "獸人重裝兵",
+      "implemented": false
+    },
+    "troll": {
+      "id": "troll",
+      "name": "食人妖",
+      "implemented": false
+    },
+    "darkGeneral": {
+      "id": "darkGeneral",
+      "name": "黑暗軍團將領",
+      "implemented": false
+    },
+    "orcCaptain": {
+      "id": "orcCaptain",
+      "name": "獸人據點隊長",
+      "implemented": true,
+      "isElite": true,
+      "role": "captain",
+      "model": "orcInfantry",
+      "modelScale": 1.3,
+      "tint": "#c9a8a0",
+      "maxHp": 520,
+      "defense": 6,
+      "radius": 0.8,
+      "height": 2.5,
+      "mass": 2.5,
+      "knockbackScale": 0.5,
+      "poise": 6,
+      "moveSpeed": 3.4,
+      "acceleration": 12,
+      "turnSpeedDeg": 300,
+      "musouReward": 10,
+      "siegeDamage": 0,
+      "ai": {
+        "sightRange": 18,
+        "surroundRadius": [
+          2.6,
+          3.2
+        ],
+        "strafeSpeed": 0.8,
+        "retreatHpRatio": 0,
+        "retreatChance": 0,
+        "retreatTime": 0,
+        "patrolRadius": 4,
+        "engageRange": 14,
+        "disengageRange": 22,
+        "leash": 18,
+        "allyEngageRange": 6
+      },
+      "attack": {
+        "damage": 28,
+        "range": 2.4,
+        "arcDeg": 120,
+        "windup": 0.7,
+        "strike": 0.16,
+        "recovery": 0.7,
+        "lunge": 1.8,
+        "cooldown": [
+          1.4,
+          2.4
+        ]
+      }
+    },
+    "orcWarlord": {
+      "id": "orcWarlord",
+      "name": "獸人督軍 格拉茲",
+      "implemented": true,
+      "isElite": true,
+      "role": "general",
+      "model": "orcInfantry",
+      "modelScale": 1.6,
+      "tint": "#9c8a8a",
+      "maxHp": 1600,
+      "defense": 4,
+      "radius": 1.0,
+      "height": 3.1,
+      "mass": 4,
+      "knockbackScale": 0.35,
+      "poise": 8.5,
+      "moveSpeed": 3.2,
+      "acceleration": 10,
+      "turnSpeedDeg": 240,
+      "musouReward": 20,
+      "siegeDamage": 0,
+      "ai": {
+        "sightRange": 20,
+        "surroundRadius": [
+          3.0,
+          3.6
+        ],
+        "strafeSpeed": 0.6,
+        "retreatHpRatio": 0,
+        "retreatChance": 0,
+        "retreatTime": 0,
+        "patrolRadius": 4,
+        "engageRange": 16,
+        "disengageRange": 24,
+        "leash": 22,
+        "allyEngageRange": 6
+      },
+      "attack": {
+        "damage": 40,
+        "range": 2.9,
+        "arcDeg": 140,
+        "windup": 0.8,
+        "strike": 0.18,
+        "recovery": 0.8,
+        "lunge": 2.2,
+        "cooldown": [
+          1.6,
+          2.8
+        ]
+      },
+      "boss": true,
+      "bossMoves": {
+        "_note": "Boss 招式。cleave=近身橫劈、dash=直線衝撞（前搖顯示直線預警）、slam=震地範圍攻擊（圓形預警）、guard=格擋（正面輕攻擊只受 20% 傷害，重擊破防）。phase2Hp=狂暴門檻。",
+        "cleave": {
+          "damage": 36,
+          "range": 2.9,
+          "arcDeg": 140,
+          "windup": 0.75,
+          "strike": 0.18,
+          "recovery": 0.7,
+          "lunge": 2.2,
+          "cooldown": 1.1
+        },
+        "dash": {
+          "damage": 34,
+          "windup": 0.75,
+          "duration": 0.55,
+          "speed": 15,
+          "width": 1.9,
+          "recovery": 0.8,
+          "minRange": 6,
+          "maxRange": 15,
+          "cooldown": 5
+        },
+        "slam": {
+          "damage": 42,
+          "radius": 5,
+          "windup": 1.05,
+          "recovery": 0.9,
+          "cooldown": 6
+        },
+        "guard": {
+          "duration": 1.6,
+          "reduction": 0.8,
+          "breakKnockback": 8,
+          "breakStun": 1.3,
+          "triggerHits": 3,
+          "cooldown": 7
+        },
+        "phase2Hp": 0.5,
+        "phase2SpeedMult": 1.25,
+        "phase2CooldownMult": 0.65,
+        "phase2Summon": [
+          {
+            "type": "goblin",
+            "count": 6
+          }
+        ]
+      }
+    },
+    "sandWorm": {
+      "id": "sandWorm",
+      "name": "沙漠蠕蟲",
+      "implemented": true,
+      "creature": true,
+      "model": "sandWorm",
+      "_note": "burrow：距離目標超過 minDist 時鑽入地下（無法被攻擊、速度 ×speedMult），接近到 emergeDist 時破土而出並對周圍造成 emergeDamage。",
+      "maxHp": 70,
+      "defense": 1,
+      "radius": 0.6,
+      "height": 2.4,
+      "mass": 1.0,
+      "knockbackScale": 0.9,
+      "moveSpeed": 4.2,
+      "acceleration": 16,
+      "turnSpeedDeg": 420,
+      "musouReward": 2,
+      "ai": {
+        "sightRange": 24,
+        "surroundRadius": [
+          3.4,
+          4.8
+        ],
+        "strafeSpeed": 1.0,
+        "retreatHpRatio": 0,
+        "retreatChance": 0,
+        "retreatTime": 0,
+        "patrolRadius": 6,
+        "engageRange": 14,
+        "disengageRange": 28,
+        "allyEngageRange": 6,
+        "burrow": {
+          "minDist": 9,
+          "speedMult": 2.4,
+          "emergeDist": 3.0,
+          "maxTime": 6,
+          "cooldown": 6,
+          "emergeDamage": 12,
+          "emergeRadius": 2.2
+        }
+      },
+      "attack": {
+        "damage": 13,
+        "range": 2.0,
+        "arcDeg": 60,
+        "windup": 0.55,
+        "strike": 0.14,
+        "recovery": 0.55,
+        "lunge": 2.5,
+        "cooldown": [
+          1.4,
+          2.6
+        ]
+      },
+      "siegeDamage": 6
+    },
+    "giantScorpion": {
+      "id": "giantScorpion",
+      "name": "巨型毒蠍",
+      "implemented": true,
+      "creature": true,
+      "model": "giantScorpion",
+      "_note": "attack.poison：尾針命中時使玩家中毒（dps 每秒、duration 秒；毒傷不致死，最低留 1 點生命）。poise：輕攻擊不會打斷它。",
+      "maxHp": 150,
+      "defense": 4,
+      "radius": 0.9,
+      "height": 1.6,
+      "mass": 2.0,
+      "knockbackScale": 0.7,
+      "poise": 3,
+      "moveSpeed": 3.4,
+      "acceleration": 12,
+      "turnSpeedDeg": 300,
+      "musouReward": 3,
+      "ai": {
+        "sightRange": 24,
+        "surroundRadius": [
+          3.8,
+          5.2
+        ],
+        "strafeSpeed": 0.7,
+        "retreatHpRatio": 0,
+        "retreatChance": 0,
+        "retreatTime": 0,
+        "patrolRadius": 6,
+        "engageRange": 14,
+        "disengageRange": 28,
+        "allyEngageRange": 6
+      },
+      "attack": {
+        "damage": 15,
+        "range": 2.6,
+        "arcDeg": 50,
+        "windup": 0.7,
+        "strike": 0.14,
+        "recovery": 0.6,
+        "lunge": 1.0,
+        "cooldown": [
+          1.8,
+          3.0
+        ],
+        "poison": {
+          "dps": 4,
+          "duration": 4
+        }
+      },
+      "siegeDamage": 9
+    },
+    "scorpionAlpha": {
+      "id": "scorpionAlpha",
+      "name": "毒蠍首領",
+      "implemented": true,
+      "creature": true,
+      "isElite": true,
+      "role": "captain",
+      "model": "giantScorpion",
+      "modelScale": 1.45,
+      "tint": "#f0c070",
+      "maxHp": 560,
+      "defense": 6,
+      "radius": 1.3,
+      "height": 2.3,
+      "mass": 3,
+      "knockbackScale": 0.5,
+      "poise": 6,
+      "moveSpeed": 3.5,
+      "acceleration": 12,
+      "turnSpeedDeg": 280,
+      "musouReward": 10,
+      "siegeDamage": 0,
+      "ai": {
+        "sightRange": 18,
+        "surroundRadius": [
+          3.0,
+          3.6
+        ],
+        "strafeSpeed": 0.6,
+        "retreatHpRatio": 0,
+        "retreatChance": 0,
+        "retreatTime": 0,
+        "patrolRadius": 4,
+        "engageRange": 14,
+        "disengageRange": 22,
+        "allyEngageRange": 6,
+        "leash": 18
+      },
+      "attack": {
+        "damage": 26,
+        "range": 3.4,
+        "arcDeg": 70,
+        "windup": 0.75,
+        "strike": 0.16,
+        "recovery": 0.7,
+        "lunge": 1.4,
+        "cooldown": [
+          1.4,
+          2.4
+        ],
+        "poison": {
+          "dps": 6,
+          "duration": 5
+        }
+      }
+    },
+    "sandWormBrood": {
+      "id": "sandWormBrood",
+      "name": "巨型母蟲",
+      "implemented": true,
+      "creature": true,
+      "isElite": true,
+      "role": "captain",
+      "model": "sandWorm",
+      "modelScale": 1.7,
+      "tint": "#e0a878",
+      "maxHp": 540,
+      "defense": 5,
+      "radius": 1.1,
+      "height": 4.0,
+      "mass": 3,
+      "knockbackScale": 0.5,
+      "poise": 6,
+      "moveSpeed": 3.8,
+      "acceleration": 12,
+      "turnSpeedDeg": 300,
+      "musouReward": 10,
+      "siegeDamage": 0,
+      "ai": {
+        "sightRange": 18,
+        "surroundRadius": [
+          3.0,
+          3.8
+        ],
+        "strafeSpeed": 0.6,
+        "retreatHpRatio": 0,
+        "retreatChance": 0,
+        "retreatTime": 0,
+        "patrolRadius": 4,
+        "engageRange": 14,
+        "disengageRange": 22,
+        "allyEngageRange": 6,
+        "leash": 18,
+        "burrow": {
+          "minDist": 8,
+          "speedMult": 2.0,
+          "emergeDist": 3.6,
+          "maxTime": 6,
+          "cooldown": 7,
+          "emergeDamage": 24,
+          "emergeRadius": 3.4
+        }
+      },
+      "attack": {
+        "damage": 28,
+        "range": 3.2,
+        "arcDeg": 70,
+        "windup": 0.8,
+        "strike": 0.16,
+        "recovery": 0.7,
+        "lunge": 2.4,
+        "cooldown": [
+          1.4,
+          2.4
+        ]
+      }
+    },
+    "spiderling": {
+      "id": "spiderling",
+      "name": "幼蛛",
+      "implemented": true,
+      "creature": true,
+      "model": "spider",
+      "modelScale": 0.55,
+      "tint": "#d8c0c8",
+      "maxHp": 35,
+      "defense": 0,
+      "radius": 0.5,
+      "height": 0.9,
+      "mass": 0.6,
+      "knockbackScale": 1.3,
+      "moveSpeed": 5.2,
+      "acceleration": 20,
+      "turnSpeedDeg": 600,
+      "musouReward": 1,
+      "ai": {
+        "sightRange": 24,
+        "surroundRadius": [
+          3.0,
+          4.4
+        ],
+        "strafeSpeed": 1.8,
+        "retreatHpRatio": 0.3,
+        "retreatChance": 0.3,
+        "retreatTime": 1.5,
+        "patrolRadius": 6,
+        "engageRange": 14,
+        "disengageRange": 28,
+        "allyEngageRange": 6
+      },
+      "attack": {
+        "damage": 7,
+        "range": 1.4,
+        "arcDeg": 70,
+        "windup": 0.38,
+        "strike": 0.1,
+        "recovery": 0.4,
+        "lunge": 2.4,
+        "cooldown": [
+          1.0,
+          2.0
+        ]
+      },
+      "siegeDamage": 3
+    },
+    "giantSpider": {
+      "id": "giantSpider",
+      "name": "巨蛛 薩拉卡",
+      "implemented": true,
+      "creature": true,
+      "isElite": true,
+      "role": "general",
+      "model": "spider",
+      "modelScale": 2.6,
+      "tint": "#ffffff",
+      "maxHp": 2000,
+      "defense": 4,
+      "radius": 2.0,
+      "height": 3.8,
+      "mass": 6,
+      "knockbackScale": 0.3,
+      "poise": 9,
+      "moveSpeed": 3.8,
+      "acceleration": 10,
+      "turnSpeedDeg": 220,
+      "musouReward": 25,
+      "siegeDamage": 0,
+      "ai": {
+        "sightRange": 22,
+        "surroundRadius": [
+          3.6,
+          4.4
+        ],
+        "strafeSpeed": 0.5,
+        "retreatHpRatio": 0,
+        "retreatChance": 0,
+        "retreatTime": 0,
+        "patrolRadius": 4,
+        "engageRange": 18,
+        "disengageRange": 26,
+        "allyEngageRange": 6,
+        "leash": 24
+      },
+      "attack": {
+        "damage": 38,
+        "range": 3.8,
+        "arcDeg": 150,
+        "windup": 0.75,
+        "strike": 0.18,
+        "recovery": 0.7,
+        "lunge": 1.5,
+        "cooldown": [
+          1.6,
+          2.8
+        ]
+      },
+      "boss": true,
+      "bossMoves": {
+        "_note": "巨蛛：cleave=前肢橫掃、dash=飛撲（直線預警）、slam=躍起重壓（圓形預警）、spit=毒液噴吐（目標地點出現圓形預警，落地留下毒池 pool 秒、每秒 dps）。沒有格擋。phase2：幼蛛湧出。",
+        "cleave": {
+          "damage": 36,
+          "range": 3.8,
+          "arcDeg": 150,
+          "windup": 0.75,
+          "strike": 0.18,
+          "recovery": 0.7,
+          "lunge": 1.5,
+          "cooldown": 1.1
+        },
+        "dash": {
+          "damage": 32,
+          "windup": 0.7,
+          "duration": 0.45,
+          "speed": 22,
+          "width": 2.4,
+          "recovery": 0.9,
+          "minRange": 7,
+          "maxRange": 16,
+          "cooldown": 5
+        },
+        "slam": {
+          "damage": 40,
+          "radius": 5.5,
+          "windup": 1.0,
+          "recovery": 0.9,
+          "cooldown": 7
+        },
+        "spit": {
+          "damage": 18,
+          "radius": 3.0,
+          "windup": 0.85,
+          "flight": 0.55,
+          "recovery": 0.6,
+          "minRange": 5,
+          "maxRange": 18,
+          "cooldown": 6,
+          "pool": {
+            "duration": 6,
+            "dps": 9
+          }
+        },
+        "phase2Hp": 0.5,
+        "phase2SpeedMult": 1.2,
+        "phase2CooldownMult": 0.65,
+        "phase2Summon": [
+          {
+            "type": "spiderling",
+            "count": 8
+          }
+        ]
+      }
+    },
+    "imp": {
+      "id": "imp",
+      "name": "小惡魔",
+      "implemented": true,
+      "model": "imp",
+      "deathFx": "fire",
+      "_note": "速度快、會飛撲（lunge 大）、很脆弱；受傷後容易逃開再回來。",
+      "maxHp": 32,
+      "defense": 0,
+      "radius": 0.45,
+      "height": 1.15,
+      "mass": 0.6,
+      "knockbackScale": 1.35,
+      "moveSpeed": 5.6,
+      "acceleration": 22,
+      "turnSpeedDeg": 620,
+      "musouReward": 1,
+      "ai": {
+        "sightRange": 24,
+        "surroundRadius": [
+          3.0,
+          4.6
+        ],
+        "strafeSpeed": 2.2,
+        "retreatHpRatio": 0.5,
+        "retreatChance": 0.45,
+        "retreatTime": 1.4,
+        "patrolRadius": 6,
+        "engageRange": 14,
+        "disengageRange": 28,
+        "allyEngageRange": 6
+      },
+      "attack": {
+        "damage": 8,
+        "range": 1.6,
+        "arcDeg": 60,
+        "windup": 0.36,
+        "strike": 0.1,
+        "recovery": 0.38,
+        "lunge": 3.4,
+        "cooldown": [
+          0.9,
+          1.8
+        ]
+      },
+      "siegeDamage": 3
+    },
+    "pumpkinKnight": {
+      "id": "pumpkinKnight",
+      "name": "南瓜頭騎士",
+      "implemented": true,
+      "model": "pumpkinKnight",
+      "deathFx": "pumpkin",
+      "_note": "耐打（poise：輕攻擊打不斷）、鐮刀橫掃範圍很大。",
+      "maxHp": 140,
+      "defense": 5,
+      "radius": 0.7,
+      "height": 2.0,
+      "mass": 1.8,
+      "knockbackScale": 0.7,
+      "poise": 3,
+      "moveSpeed": 3.3,
+      "acceleration": 12,
+      "turnSpeedDeg": 300,
+      "musouReward": 3,
+      "ai": {
+        "sightRange": 24,
+        "surroundRadius": [
+          3.8,
+          5.2
+        ],
+        "strafeSpeed": 0.6,
+        "retreatHpRatio": 0,
+        "retreatChance": 0,
+        "retreatTime": 0,
+        "patrolRadius": 6,
+        "engageRange": 14,
+        "disengageRange": 28,
+        "allyEngageRange": 6
+      },
+      "attack": {
+        "damage": 18,
+        "range": 2.9,
+        "arcDeg": 140,
+        "windup": 0.75,
+        "strike": 0.16,
+        "recovery": 0.65,
+        "lunge": 1.0,
+        "cooldown": [
+          1.8,
+          3.0
+        ]
+      },
+      "siegeDamage": 10
+    },
+    "pumpkinCaptain": {
+      "id": "pumpkinCaptain",
+      "name": "南瓜騎士長",
+      "implemented": true,
+      "isElite": true,
+      "role": "captain",
+      "model": "pumpkinKnight",
+      "modelScale": 1.35,
+      "tint": "#d8b0ff",
+      "deathFx": "pumpkin",
+      "maxHp": 560,
+      "defense": 7,
+      "radius": 1.0,
+      "height": 2.7,
+      "mass": 3,
+      "knockbackScale": 0.5,
+      "poise": 6,
+      "moveSpeed": 3.4,
+      "acceleration": 12,
+      "turnSpeedDeg": 280,
+      "musouReward": 10,
+      "siegeDamage": 0,
+      "ai": {
+        "sightRange": 18,
+        "surroundRadius": [
+          3.0,
+          3.6
+        ],
+        "strafeSpeed": 0.6,
+        "retreatHpRatio": 0,
+        "retreatChance": 0,
+        "retreatTime": 0,
+        "patrolRadius": 4,
+        "engageRange": 14,
+        "disengageRange": 22,
+        "allyEngageRange": 6,
+        "leash": 18
+      },
+      "attack": {
+        "damage": 28,
+        "range": 3.6,
+        "arcDeg": 160,
+        "windup": 0.8,
+        "strike": 0.18,
+        "recovery": 0.7,
+        "lunge": 1.4,
+        "cooldown": [
+          1.4,
+          2.4
+        ]
+      }
+    },
+    "impLord": {
+      "id": "impLord",
+      "name": "炎魔督軍",
+      "implemented": true,
+      "isElite": true,
+      "role": "captain",
+      "model": "imp",
+      "modelScale": 1.9,
+      "tint": "#ff9a7a",
+      "deathFx": "fire",
+      "maxHp": 480,
+      "defense": 4,
+      "radius": 0.9,
+      "height": 2.2,
+      "mass": 2.5,
+      "knockbackScale": 0.6,
+      "poise": 5,
+      "moveSpeed": 4.6,
+      "acceleration": 16,
+      "turnSpeedDeg": 400,
+      "musouReward": 10,
+      "siegeDamage": 0,
+      "ai": {
+        "sightRange": 18,
+        "surroundRadius": [
+          3.0,
+          3.6
+        ],
+        "strafeSpeed": 1.4,
+        "retreatHpRatio": 0,
+        "retreatChance": 0,
+        "retreatTime": 0,
+        "patrolRadius": 4,
+        "engageRange": 14,
+        "disengageRange": 22,
+        "allyEngageRange": 6,
+        "leash": 18
+      },
+      "attack": {
+        "damage": 24,
+        "range": 2.8,
+        "arcDeg": 80,
+        "windup": 0.6,
+        "strike": 0.14,
+        "recovery": 0.55,
+        "lunge": 3.8,
+        "cooldown": [
+          1.2,
+          2.2
+        ]
+      }
+    },
+    "pumpkinKing": {
+      "id": "pumpkinKing",
+      "name": "南瓜魔王 卡波拉",
+      "implemented": true,
+      "isElite": true,
+      "role": "general",
+      "model": "pumpkinKnight",
+      "modelScale": 2.3,
+      "tint": "#ffd8a0",
+      "deathFx": "pumpkin",
+      "maxHp": 2100,
+      "defense": 6,
+      "radius": 1.6,
+      "height": 4.6,
+      "mass": 6,
+      "knockbackScale": 0.3,
+      "poise": 9,
+      "moveSpeed": 3.6,
+      "acceleration": 10,
+      "turnSpeedDeg": 220,
+      "musouReward": 25,
+      "siegeDamage": 0,
+      "ai": {
+        "sightRange": 22,
+        "surroundRadius": [
+          3.6,
+          4.4
+        ],
+        "strafeSpeed": 0.5,
+        "retreatHpRatio": 0,
+        "retreatChance": 0,
+        "retreatTime": 0,
+        "patrolRadius": 4,
+        "engageRange": 18,
+        "disengageRange": 26,
+        "allyEngageRange": 6,
+        "leash": 24
+      },
+      "attack": {
+        "damage": 40,
+        "range": 4.2,
+        "arcDeg": 170,
+        "windup": 0.8,
+        "strike": 0.2,
+        "recovery": 0.7,
+        "lunge": 1.6,
+        "cooldown": [
+          1.6,
+          2.8
+        ]
+      },
+      "boss": true,
+      "bossMoves": {
+        "_note": "南瓜魔王：cleave=鐮刀大橫掃、dash=衝鋒（直線預警）、slam=鐮刀砸地（圓形預警）、spit=燃燒南瓜炸彈（橘色落點預警，落地留下火焰 pool 秒）、guard=鐮刀格擋。phase2：小惡魔湧出。",
+        "cleave": {
+          "damage": 38,
+          "range": 4.2,
+          "arcDeg": 170,
+          "windup": 0.8,
+          "strike": 0.2,
+          "recovery": 0.7,
+          "lunge": 1.6,
+          "cooldown": 1.1
+        },
+        "dash": {
+          "damage": 34,
+          "windup": 0.75,
+          "duration": 0.5,
+          "speed": 20,
+          "width": 2.0,
+          "recovery": 0.9,
+          "minRange": 7,
+          "maxRange": 16,
+          "cooldown": 5
+        },
+        "slam": {
+          "damage": 42,
+          "radius": 5.0,
+          "windup": 1.0,
+          "recovery": 0.9,
+          "cooldown": 7
+        },
+        "spit": {
+          "damage": 20,
+          "radius": 3.2,
+          "windup": 0.8,
+          "flight": 0.6,
+          "recovery": 0.6,
+          "minRange": 5,
+          "maxRange": 18,
+          "cooldown": 5,
+          "kind": "fire",
+          "pool": {
+            "duration": 6,
+            "dps": 10
+          }
+        },
+        "guard": {
+          "triggerHits": 6,
+          "duration": 1.4,
+          "reduction": 0.75,
+          "breakKnockback": 6,
+          "cooldown": 7
+        },
+        "phase2Hp": 0.5,
+        "phase2SpeedMult": 1.2,
+        "phase2CooldownMult": 0.65,
+        "phase2Summon": [
+          {
+            "type": "imp",
+            "count": 8
+          }
+        ]
+      }
+    },
+    "ronin": {
+      "id": "ronin",
+      "name": "浪人",
+      "implemented": true,
+      "model": "ronin",
+      "deathFx": "sakura",
+      "_note": "動作快、居合突進距離長；傷重時有機會脫離戰鬥再回來。",
+      "maxHp": 75,
+      "defense": 1,
+      "radius": 0.55,
+      "height": 1.85,
+      "mass": 1.0,
+      "knockbackScale": 1.0,
+      "moveSpeed": 4.4,
+      "acceleration": 18,
+      "turnSpeedDeg": 480,
+      "musouReward": 2,
+      "ai": {
+        "sightRange": 22,
+        "surroundRadius": [
+          3.6,
+          5.0
+        ],
+        "strafeSpeed": 1.7,
+        "retreatHpRatio": 0.35,
+        "retreatChance": 0.35,
+        "retreatTime": 1.2,
+        "patrolRadius": 5,
+        "engageRange": 14,
+        "disengageRange": 27,
+        "allyEngageRange": 6
+      },
+      "attack": {
+        "damage": 14,
+        "range": 2.1,
+        "arcDeg": 80,
+        "windup": 0.5,
+        "strike": 0.1,
+        "recovery": 0.5,
+        "lunge": 2.6,
+        "cooldown": [
+          1.3,
+          2.6
+        ]
+      },
+      "siegeDamage": 6
+    },
+    "samurai": {
+      "id": "samurai",
+      "name": "武士",
+      "implemented": true,
+      "model": "samurai",
+      "deathFx": "sakura",
+      "_note": "重甲、有架勢（poise：輕攻擊打不斷），大範圍袈裟斬。",
+      "maxHp": 150,
+      "defense": 6,
+      "radius": 0.65,
+      "height": 1.95,
+      "mass": 1.7,
+      "knockbackScale": 0.7,
+      "poise": 3,
+      "moveSpeed": 3.6,
+      "acceleration": 13,
+      "turnSpeedDeg": 340,
+      "musouReward": 3,
+      "ai": {
+        "sightRange": 22,
+        "surroundRadius": [
+          3.8,
+          5.2
+        ],
+        "strafeSpeed": 0.7,
+        "retreatHpRatio": 0,
+        "retreatChance": 0,
+        "retreatTime": 0,
+        "patrolRadius": 5,
+        "engageRange": 14,
+        "disengageRange": 28,
+        "allyEngageRange": 6
+      },
+      "attack": {
+        "damage": 20,
+        "range": 2.6,
+        "arcDeg": 120,
+        "windup": 0.7,
+        "strike": 0.15,
+        "recovery": 0.6,
+        "lunge": 1.6,
+        "cooldown": [
+          1.6,
+          2.8
+        ]
+      },
+      "siegeDamage": 9
+    },
+    "roninBoss": {
+      "id": "roninBoss",
+      "name": "浪人頭目 鬼塚",
+      "implemented": true,
+      "isElite": true,
+      "role": "captain",
+      "model": "ronin",
+      "modelScale": 1.35,
+      "tint": "#ffb8a0",
+      "deathFx": "sakura",
+      "maxHp": 500,
+      "defense": 4,
+      "radius": 0.9,
+      "height": 2.5,
+      "mass": 2.6,
+      "knockbackScale": 0.55,
+      "poise": 5,
+      "moveSpeed": 4.4,
+      "acceleration": 16,
+      "turnSpeedDeg": 420,
+      "musouReward": 10,
+      "siegeDamage": 0,
+      "ai": {
+        "sightRange": 18,
+        "surroundRadius": [
+          3.0,
+          3.6
+        ],
+        "strafeSpeed": 1.0,
+        "retreatHpRatio": 0,
+        "retreatChance": 0,
+        "retreatTime": 0,
+        "patrolRadius": 4,
+        "engageRange": 14,
+        "disengageRange": 22,
+        "allyEngageRange": 6,
+        "leash": 18
+      },
+      "attack": {
+        "damage": 26,
+        "range": 2.9,
+        "arcDeg": 100,
+        "windup": 0.55,
+        "strike": 0.12,
+        "recovery": 0.5,
+        "lunge": 3.6,
+        "cooldown": [
+          1.2,
+          2.2
+        ]
+      }
+    },
+    "samuraiCaptain": {
+      "id": "samuraiCaptain",
+      "name": "侍大將 黑川",
+      "implemented": true,
+      "isElite": true,
+      "role": "captain",
+      "model": "samurai",
+      "modelScale": 1.35,
+      "tint": "#ffe0a0",
+      "deathFx": "sakura",
+      "maxHp": 580,
+      "defense": 8,
+      "radius": 1.0,
+      "height": 2.65,
+      "mass": 3,
+      "knockbackScale": 0.5,
+      "poise": 6,
+      "moveSpeed": 3.6,
+      "acceleration": 12,
+      "turnSpeedDeg": 300,
+      "musouReward": 10,
+      "siegeDamage": 0,
+      "ai": {
+        "sightRange": 18,
+        "surroundRadius": [
+          3.0,
+          3.6
+        ],
+        "strafeSpeed": 1.0,
+        "retreatHpRatio": 0,
+        "retreatChance": 0,
+        "retreatTime": 0,
+        "patrolRadius": 4,
+        "engageRange": 14,
+        "disengageRange": 22,
+        "allyEngageRange": 6,
+        "leash": 18
+      },
+      "attack": {
+        "damage": 28,
+        "range": 3.4,
+        "arcDeg": 150,
+        "windup": 0.75,
+        "strike": 0.16,
+        "recovery": 0.65,
+        "lunge": 1.8,
+        "cooldown": [
+          1.4,
+          2.4
+        ]
+      }
+    },
+    "shuraWarlord": {
+      "id": "shuraWarlord",
+      "name": "修羅大將 朧月玄齋",
+      "implemented": true,
+      "isElite": true,
+      "role": "general",
+      "model": "samurai",
+      "modelScale": 2.2,
+      "tint": "#ff9a9a",
+      "deathFx": "sakura",
+      "maxHp": 2200,
+      "defense": 7,
+      "radius": 1.5,
+      "height": 4.3,
+      "mass": 6,
+      "knockbackScale": 0.3,
+      "poise": 9,
+      "moveSpeed": 3.9,
+      "acceleration": 11,
+      "turnSpeedDeg": 240,
+      "musouReward": 25,
+      "siegeDamage": 0,
+      "ai": {
+        "sightRange": 22,
+        "surroundRadius": [
+          3.6,
+          4.4
+        ],
+        "strafeSpeed": 0.6,
+        "retreatHpRatio": 0,
+        "retreatChance": 0,
+        "retreatTime": 0,
+        "patrolRadius": 4,
+        "engageRange": 18,
+        "disengageRange": 26,
+        "allyEngageRange": 6,
+        "leash": 24
+      },
+      "attack": {
+        "damage": 40,
+        "range": 4.0,
+        "arcDeg": 160,
+        "windup": 0.75,
+        "strike": 0.18,
+        "recovery": 0.65,
+        "lunge": 2.0,
+        "cooldown": [
+          1.5,
+          2.6
+        ]
+      },
+      "boss": true,
+      "bossMoves": {
+        "_note": "修羅大將：cleave=大太刀橫斬、dash=居合突進（直線預警，速度快）、slam=大上段劈地（圓形預警）、guard=架刀格擋。phase2：浪人與武士增援。",
+        "cleave": {
+          "damage": 38,
+          "range": 4.0,
+          "arcDeg": 160,
+          "windup": 0.75,
+          "strike": 0.18,
+          "recovery": 0.65,
+          "lunge": 2.0,
+          "cooldown": 1.0
+        },
+        "dash": {
+          "damage": 36,
+          "windup": 0.6,
+          "duration": 0.4,
+          "speed": 26,
+          "width": 2.0,
+          "recovery": 0.8,
+          "minRange": 6,
+          "maxRange": 17,
+          "cooldown": 4.5
+        },
+        "slam": {
+          "damage": 44,
+          "radius": 5.0,
+          "windup": 1.0,
+          "recovery": 0.9,
+          "cooldown": 7
+        },
+        "guard": {
+          "triggerHits": 6,
+          "duration": 1.4,
+          "reduction": 0.75,
+          "breakKnockback": 6,
+          "cooldown": 7
+        },
+        "phase2Hp": 0.5,
+        "phase2SpeedMult": 1.2,
+        "phase2CooldownMult": 0.65,
+        "phase2Summon": [
+          {
+            "type": "ronin",
+            "count": 6
+          },
+          {
+            "type": "samurai",
+            "count": 2
+          }
+        ]
+      }
+    }
+  }
+}
